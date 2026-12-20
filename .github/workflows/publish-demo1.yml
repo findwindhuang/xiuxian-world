@@ -1,0 +1,29 @@
+name: Publish Qingxi Echo demo 1
+on:
+  push:
+    branches: [demo-qingxi-echo-1]
+permissions:
+  contents: write
+jobs:
+  prerelease:
+    if: github.event.created && github.repository == 'findwindhuang/xiuxian-world' && github.ref == 'refs/heads/demo-qingxi-echo-1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Reconstruct and verify the Windows ZIP without launching the game
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet .
+          git fetch -q --depth=1 https://github.com/findwindhuang/xiuxian-world.git "$GITHUB_SHA"
+          git checkout -q --detach "$GITHUB_SHA"
+          cat parts/Xiuxian-Qingxi-Echo-demo1-Windows-x64.zip.00[1-8] > Xiuxian-Qingxi-Echo-demo1-Windows-x64.zip
+          echo '45325f70074d804735c935515aa5703ebad443ca97fdb32a2db2aaf28dbadd63  Xiuxian-Qingxi-Echo-demo1-Windows-x64.zip' | sha256sum -c -
+          unzip -tq Xiuxian-Qingxi-Echo-demo1-Windows-x64.zip
+      - name: Publish only the verified ZIP as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create 'v3.1.0-demo.1' 'Xiuxian-Qingxi-Echo-demo1-Windows-x64.zip' --repo 'findwindhuang/xiuxian-world' --target "$GITHUB_SHA" --prerelease --latest=false --title '修仙世界 · 青溪故人 · 试玩 1' --notes-file NOTES.md

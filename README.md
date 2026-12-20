@@ -1,25 +1,63 @@
-# 修仙世界
+# 修仙世界 · 青溪故人 ｜ 试玩 1
 
-一款适合工作间隙游玩的桌面修仙小游戏。你可以从凡人谋生起步，结识同道、修炼功法，也可以亲自开山、供养门人。
+**[下载 Windows 64 位完整试玩包（45.2 MiB）](https://github.com/findwindhuang/xiuxian-world/releases/download/v3.1.0-demo.1/Xiuxian-Qingxi-Echo-demo1-Windows-x64.zip)**
 
-## 下载 Windows 0.18.5
+**Windows 64 位 · V3.1 独立试玩 · 2026 年 12 月 21 日**
 
-- **Windows 玩家版**　[下载安装程序](https://github.com/findwindhuang/xiuxian-world/releases/download/v0.18.5/xiuxian-world-setup-v0.18.5.exe) · [免安装 ZIP](https://github.com/findwindhuang/xiuxian-world/releases/download/v0.18.5/xiuxian-world-windows-v0.18.5.zip) · [版本说明](https://github.com/findwindhuang/xiuxian-world/releases/tag/v0.18.5)
-- **Mac 测试版**　[下载 macOS 通用 ZIP](https://github.com/findwindhuang/xiuxian-world/releases/download/macos-test-v0.14.0/xiuxian-world-macos-v0.14.0.zip) · [Mac 测试说明](https://github.com/findwindhuang/xiuxian-world/releases/tag/macos-test-v0.14.0)
+在青溪找个人一起采药。几年后，你也许会想知道，当年跟在身边的那个人，如今能不能独自开一炉丹。
 
-## 这一版可以玩什么
+## 如何开始
 
-0.18.5 加入山水主菜单、详细属性和参考战力。设置里可选 30、60、120、240、360 帧或无上限。小窗、坊市与宗门管理减少重复刷新，修行与拍卖仍按游戏倍速推进。
+1. 将整个 ZIP 解压到新文件夹，保留同名的 EXE 和 PCK，双击 `Xiuxian-Qingxi-Echo.exe`。
+2. 第一次选「随机投生」→「入世」。从「此地人物」找人同采，再翻开右下角「此生行迹」看看发生了什么。初玩建议用 1 至 4 倍速。
+3. 有过合作并引气入体后，可找愿意学艺的人商议收徒。传授回春丹方要先学会并亲手独炼，再备好凝气草。徒弟能否筹齐材料、独自开炉，由他自己的处境决定。
+4. 普通人物身故后，选「回看此生」或「此世另起人生」。新人能在「前尘旧事」回看最近十二段人生简记，财物、修为和交情各自独立。
 
-## 已有玩家如何更新
+**接着玩请选「继续」。** 主菜单里的「随机投生」会另开世界。本次使用独立新档，关闭在线更新。请保留旧版和旧存档，不要混用。后续试玩版本的存档兼容性尚未确定。
 
-游戏内点「检查更新」，看到 0.18.5 后点「立即更新」。可直接升级到当前版本，新版沿用 0.17.0 的 v52 存档，更早的兼容存档首次迁移时会自动备份。Windows 0.3.0 及更早的发行版可退出游戏，从当前发行页下载并运行新版安装器。新版成功启动并保存后，安装器会清理已核验的旧游戏程序。未知文件和存档备份会保留。
+遇到问题可按 F8 留影，反馈时请注明「青溪故人 · 试玩 1」、所在地点和刚做过的操作。
 
-下载页按版本和平台列出安装及便携包。
+<details><summary>备用下载和完整性校验</summary>
 
-Windows 免安装版请完整解压到单独文件夹，保留随包的 XiuxianSession.exe，再运行「修仙世界.exe」。Mac 测试包支持 Apple 芯片和 Intel，尚未经过 Apple 公证。
+[下载完整分卷包](https://github.com/findwindhuang/xiuxian-world/archive/refs/heads/demo-qingxi-echo-1.zip)。将下载到的压缩包解压，双击 `Restore-ZIP.cmd`，就会在旁边生成完整的 `Xiuxian-Qingxi-Echo-demo1-Windows-x64.zip`。脚本只合并本地文件、校验 SHA-256，不联网、不启动游戏。也可以用 7-Zip 打开 `parts` 下的 `.zip.001` 解压所有分卷。
 
 
-## 确认官方更新
+**完整游戏 ZIP 的 SHA-256**
 
-从 0.9.1 开始，游戏会验证对应平台的更新清单签名。Windows 安装器使用项目自签名证书 **Xiuxian World Player Releases**，系统仍可能显示未知发布者。无需把证书加入本机的受信任根。签名证书的 SHA-256 为 2984EE4662368161D79AD0F8CF0612861E5FE0C38A26202DCCCB35A6D83DBA09。
+`45325f70074d804735c935515aa5703ebad443ca97fdb32a2db2aaf28dbadd63`
+
+</details>
+
+## 同一局里的五个时刻
+
+V3.1「青溪故人」试玩 1，Windows 实机截图，种子 81090。测试程序操作游戏界面，开局、交易、授徒和炼丹均按游戏规则结算。为检查同一世界另起人生的流程，最后一张在测试中主动触发人物身故。你的际遇可能不同。
+
+### 1 · 初至青溪
+
+程岚默八岁入世。看过身边人的打算和同采工期，点右下角「此生行迹」翻阅这一生。
+
+![初至青溪](screens/01-home.png)
+
+### 2 · 一株草，两个旧识
+
+程岚默与吕霜林各花二十日同采，各得一株灵草。这笔往来实付两枚灵石，日后可从卷中当面拜访。
+
+![一株草，两个旧识](screens/02-friends.png)
+
+### 3 · 第八年，亲手传方
+
+带教六课，程岚默将回春丹方交给吕霜林。此时他已学会丹方，还没有独立成丹。
+
+![第八年，亲手传方](screens/04-recipe.png)
+
+### 4 · 第十三年，徒弟开炉
+
+程岚默仍在炼气九层。再翻行迹，吕霜林已独自炼成一炉回春丹，尚未卖出。
+
+![第十三年，徒弟开炉](screens/05-pupil.png)
+
+### 5 · 换了人，还是那个青溪
+
+李林在同一个世界入世，从「前尘旧事」读到程岚默当年的师徒往来。想结识吕霜林，李林得亲自去见他。
+
+![换了人，还是那个青溪](screens/10-history.png)
