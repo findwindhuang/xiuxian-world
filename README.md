@@ -1,25 +1,70 @@
-# 修仙世界
+# 修仙世界1.0RC4
 
-一款适合工作间隙游玩的桌面修仙小游戏。你可以从凡人谋生起步，结识同道、修炼功法，也可以亲自开山、供养门人。
+**[下载《修仙世界1.0RC4》Windows 64 位完整游戏包（45.5 MiB）](https://github.com/findwindhuang/xiuxian-world/releases/download/v1.0.0-rc.4/Xiuxian-Qingxi-Life-1.0-rc4-Windows-x64.zip)**
 
-## 下载 Windows 0.18.5
+《修仙世界 · 青溪一生》候选试玩版。面对一次破境、一桩买卖或一场奇遇，先看看有多大把握、能得到什么、可能失去什么，再决定要不要试。
 
-- **Windows 玩家版**　[下载安装程序](https://github.com/findwindhuang/xiuxian-world/releases/download/v0.18.5/xiuxian-world-setup-v0.18.5.exe) · [免安装 ZIP](https://github.com/findwindhuang/xiuxian-world/releases/download/v0.18.5/xiuxian-world-windows-v0.18.5.zip) · [版本说明](https://github.com/findwindhuang/xiuxian-world/releases/tag/v0.18.5)
-- **Mac 测试版**　[下载 macOS 通用 ZIP](https://github.com/findwindhuang/xiuxian-world/releases/download/macos-test-v0.14.0/xiuxian-world-macos-v0.14.0.zip) · [Mac 测试说明](https://github.com/findwindhuang/xiuxian-world/releases/tag/macos-test-v0.14.0)
+### 安装与旧档
 
-## 这一版可以玩什么
+候选版未开启游戏内在线更新，请手动下载上方 ZIP。先退出旧版，将 ZIP 完整解压到新文件夹，再双击 `Xiuxian-Qingxi-Life.exe`。保留同目录的 `.pck` 文件，无需安装 Godot。
 
-0.18.5 加入山水主菜单、详细属性和参考战力。设置里可选 30、60、120、240、360 帧或无上限。小窗、坊市与宗门管理减少重复刷新，修行与拍卖仍按游戏倍速推进。
+- **从 RC2、RC1 或正式版过来**　请保留原版和原档。RC4 不会自动接续这些版本的存档，第一次进游戏可选「随机投生」。
+- **玩过 RC3 或 RC3b**　RC4 沿用原存档和键位。请先备份整个 `%APPDATA%\Godot\app_userdata\xiuxian-qingxi-life-10-rc3` 文件夹，再启动 RC4 选「继续旧档」。不要同时运行这几个版本。「另开世界」会替换当前进度。
+- 首次试玩建议选「悠游」。悠游和寻常可以在设置中选择打开界面时是否暂停，问险会持续走时。
 
-## 已有玩家如何更新
+### 从 RC2 到 RC4
 
-游戏内点「检查更新」，看到 0.18.5 后点「立即更新」。可直接升级到当前版本，新版沿用 0.17.0 的 v52 存档，更早的兼容存档首次迁移时会自动备份。Windows 0.3.0 及更早的发行版可退出游戏，从当前发行页下载并运行新版安装器。新版成功启动并保存后，安装器会清理已核验的旧游戏程序。未知文件和存档备份会保留。
+- **破境与人物志**　只提示当前阶段的目标。已筑基的角色看下一关，不再反复看到引气说明。各条路线能直接比较成功率、单次身亡风险和修为损失。还缺沉淀时会分清现在能用的路线和达标后的预计胜算。
+- **行囊、功法与炼丹**　服丹、换功法前可先看变化。开炉前能看到用料、工期、保底丹纹和获得更高丹纹的机会。
+- **生计、药铺与坊市**　做工看下一笔工钱，交药看时限，寄售看扣费后收入。追踪破境材料后，可在坊市查看还缺多少。
+- **游历与战斗**　见闻选项列出可能的收获与损失。战斗显示本轮伤害、反击和防守或服药后的气血。
+- **宗门与往来**　同采前能比较工时与费用，派人出征前能看预计胜算、宗库支出和战败代价。
+- **倍速和按键**　右键点击倍速可降一档，也可以直接选档。默认按数字 1 恢复一倍速。在「游戏设置 → 键位设置」里可以修改主键、备键和组合键。
 
-下载页按版本和平台列出安装及便携包。
+### 试玩反馈
 
-Windows 免安装版请完整解压到单独文件夹，保留随包的 XiuxianSession.exe，再运行「修仙世界.exe」。Mac 测试包支持 Apple 芯片和 Intel，尚未经过 Apple 公证。
+哪次选择的实际收获或损失和你预想的不同？按 F8 留一张图，再写下你点了什么。也可以打开随包的 `青溪试玩反馈卡.html`，把反馈复制或导出后发给邀请你试玩的人。反馈卡不会自动上传。
 
+<details>
+<summary>文件校验</summary>
 
-## 确认官方更新
+`Xiuxian-Qingxi-Life-1.0-rc4-Windows-x64.zip` · 47,707,995 字节
 
-从 0.9.1 开始，游戏会验证对应平台的更新清单签名。Windows 安装器使用项目自签名证书 **Xiuxian World Player Releases**，系统仍可能显示未知发布者。无需把证书加入本机的受信任根。签名证书的 SHA-256 为 2984EE4662368161D79AD0F8CF0612861E5FE0C38A26202DCCCB35A6D83DBA09。
+SHA-256　`3f085b55b12f5d0f07689b90b7fc74f441cffaa346b694461b6e69b3827ead3e`
+
+</details>
+
+## 试玩实机
+
+以下为 RC4 在 Windows 上运行的独立测试场景。角色、物资和事件不同，画面中的数字也会变化。
+
+<details>
+<summary>展开五张游戏截图</summary>
+
+**一、现在冲关，还是多等一阵？**
+
+![三条筑基路线的成功率、材料、单次身亡风险和失败后果](screens/01-compare.png)
+
+**二、手里只剩一株灵草。**
+
+![青溪药铺比较接单、赠药和直接出售的报酬与工期](screens/02-pharmacy.png)
+
+**三、一颗筑基丹，留着自用还是卖掉？**
+
+![行囊显示服丹前后胜算、出售收入和寄拍扣费后的收入](screens/03-pill.png)
+
+**四、山壁上的旧洞，值得进去吗？**
+
+![查看旧洞的三种选择及各自的结果](screens/04-cave.png)
+
+**五、争一条灵脉，要让多少门人离山？**
+
+![点将出征前查看胜算、宗库开支与少修的修为](screens/05-sect.png)
+
+</details>
+
+## 备用下载
+
+如果完整包直链暂时无法下载，可[下载 RC4 分卷归档](https://github.com/findwindhuang/xiuxian-world/archive/refs/tags/v1.0.0-rc.4.zip)。完整解压后运行 `Restore-ZIP.cmd`，它只在本机合并八份分卷并核对 SHA-256。再将生成的游戏 ZIP 解压到新文件夹。也可以用 7-Zip 打开 `parts` 下的 `.zip.001` 提取游戏。
+
+[返回 RC4 预发布页](https://github.com/findwindhuang/xiuxian-world/releases/tag/v1.0.0-rc.4)　·　[查看 RC2](https://github.com/findwindhuang/xiuxian-world/releases/tag/v1.0.0-rc.2)　·　[查看正式版](https://github.com/findwindhuang/xiuxian-world/releases/latest)
