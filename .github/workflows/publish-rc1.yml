@@ -1,0 +1,37 @@
+name: Publish Qingxi Life 1.0 RC1
+on:
+  push:
+    branches: [release-qingxi-life-1-0-rc1]
+permissions:
+  contents: write
+jobs:
+  prerelease:
+    if: github.event.created && github.repository == 'findwindhuang/xiuxian-world' && github.ref == 'refs/heads/release-qingxi-life-1-0-rc1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Reconstruct and verify the Windows ZIP without launching the game
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet .
+          git fetch -q --depth=1 https://github.com/findwindhuang/xiuxian-world.git "$GITHUB_SHA"
+          git checkout -q --detach "$GITHUB_SHA"
+          cat parts/Xiuxian-Qingxi-Life-1.0-rc1-Windows-x64.zip.00[1-8] > Xiuxian-Qingxi-Life-1.0-rc1-Windows-x64.zip
+          echo '78462ed8fa0293685c6e402b9b3e591d7acf67e8c3ad5207edcbb47ecfc27c7e  Xiuxian-Qingxi-Life-1.0-rc1-Windows-x64.zip' | sha256sum -c -
+          unzip -tq Xiuxian-Qingxi-Life-1.0-rc1-Windows-x64.zip
+      - name: Publish only the verified ZIP as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create 'v1.0.0-rc.1' 'Xiuxian-Qingxi-Life-1.0-rc1-Windows-x64.zip' --repo 'findwindhuang/xiuxian-world' --target "$GITHUB_SHA" --prerelease --latest=false --title '修仙世界1.0RC1' --notes-file NOTES.md
+      - name: Check anonymous download against the verified package
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --proto-redir '=https' --retry 5 --retry-all-errors --retry-delay 4 --max-time 100 -fsSL 'https://github.com/findwindhuang/xiuxian-world/releases/download/v1.0.0-rc.1/Xiuxian-Qingxi-Life-1.0-rc1-Windows-x64.zip' -o "$RUNNER_TEMP/public.zip"
+          echo "78462ed8fa0293685c6e402b9b3e591d7acf67e8c3ad5207edcbb47ecfc27c7e  $RUNNER_TEMP/public.zip" | sha256sum -c -
+          cmp 'Xiuxian-Qingxi-Life-1.0-rc1-Windows-x64.zip' "$RUNNER_TEMP/public.zip"
+          unzip -tq "$RUNNER_TEMP/public.zip"
