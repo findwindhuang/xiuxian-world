@@ -1,0 +1,39 @@
+name: Publish Qingxi Life 1.0 RC8
+on:
+  push:
+    branches: [release-qingxi-life-1-0-rc8]
+permissions:
+  contents: write
+jobs:
+  prerelease:
+    if: github.event.created && github.repository == 'findwindhuang/xiuxian-world' && github.ref == 'refs/heads/release-qingxi-life-1-0-rc8'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Reconstruct and verify the Windows ZIP without launching the game
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet .
+          git fetch -q --depth=1 https://github.com/findwindhuang/xiuxian-world.git "$GITHUB_SHA"
+          git checkout -q --detach "$GITHUB_SHA"
+          cat parts/Xiuxian-Qingxi-Life-1.0-rc8-Windows-x64.zip.[0-9][0-9][0-9] > Xiuxian-Qingxi-Life-1.0-rc8-Windows-x64.zip
+          test "$(stat -c %s Xiuxian-Qingxi-Life-1.0-rc8-Windows-x64.zip)" = "97481550"
+          echo 'd28537588aa27922b635030802dc61b91d66d730233532b0a3c69e0514c44d14  Xiuxian-Qingxi-Life-1.0-rc8-Windows-x64.zip' | sha256sum -c -
+          unzip -tq Xiuxian-Qingxi-Life-1.0-rc8-Windows-x64.zip
+      - name: Publish only the verified ZIP as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          gh release create 'v1.0.0-rc.8' 'Xiuxian-Qingxi-Life-1.0-rc8-Windows-x64.zip' --repo 'findwindhuang/xiuxian-world' --target "$GITHUB_SHA" --prerelease --latest=false --title '修仙世界1.0RC8' --notes-file NOTES.md
+      - name: Check anonymous download against the verified package
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --proto-redir '=https' --retry 5 --retry-all-errors --retry-delay 4 --max-time 100 -fsSL 'https://github.com/findwindhuang/xiuxian-world/releases/download/v1.0.0-rc.8/Xiuxian-Qingxi-Life-1.0-rc8-Windows-x64.zip' -o "$RUNNER_TEMP/public.zip"
+          echo "d28537588aa27922b635030802dc61b91d66d730233532b0a3c69e0514c44d14  $RUNNER_TEMP/public.zip" | sha256sum -c -
+          cmp 'Xiuxian-Qingxi-Life-1.0-rc8-Windows-x64.zip' "$RUNNER_TEMP/public.zip"
+          unzip -tq "$RUNNER_TEMP/public.zip"
